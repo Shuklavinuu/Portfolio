@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinay Ramgopal Shukla — Data Analyst & ML Enthusiast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E1420;
+    --navy-soft:#161E2E;
+    --cream:#F2EFE6;
+    --teal:#3FB8AF;
+    --amber:#E8A33D;
+    --slate:#8B94A3;
+    --line:rgba(242,239,230,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+ 
+  /* Layout helpers */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+ 
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(14,20,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;}
+  .logo{font-weight:700;font-size:1.05rem;letter-spacing:0.5px;}
+  .logo span{color:var(--teal);}
+.navlinks{display:flex;gap:32px;font-size:1.08rem;}
+.navlinks a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 2px;
+
+    color:var(--slate);
+    transition:color .25s ease;
+    position:relative;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--cream);}
+  .navlinks a::after{
+    content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--teal);transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+ 
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:68px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 0.95fr;
+    gap:48px;
+    align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    color:var(--teal);
+    font-size:0.82rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';width:7px;height:7px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(63,184,175,0.7);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,184,175,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(63,184,175,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,184,175,0);}
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,4rem);
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-1px;
+  }
+  .hero h1 .accent{color:var(--teal);}
+  .hero p.lead{
+    margin-top:22px;
+    color:var(--slate);
+    font-size:1.08rem;
+    max-width:480px;
+  }
+  .hero-cta{
+    margin-top:34px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;
+    border-radius:6px;
+    font-size:0.92rem;
+    font-weight:500;
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+    border:1px solid var(--line);
+  }
+  .btn-primary{background:var(--teal);color:var(--navy);border-color:var(--teal);}
+  .btn-primary:hover{transform:translateY(-2px);background:#56c7bf;}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--teal);color:var(--teal);}
+ 
+  .metrics-strip{
+    display:flex;gap:28px;margin-top:46px;
+    flex-wrap:wrap;
+  }
+  .metric .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:1.6rem;font-weight:600;color:var(--cream);
+  }
+  .metric .num .unit{color:var(--teal);}
+  .metric .label{
+    font-size:0.74rem;color:var(--slate);letter-spacing:0.5px;text-transform:uppercase;margin-top:2px;
+  }
+ 
+  /* HERO IMAGE / TERMINAL CARD */
+  .hero-visual{
+    position:relative;
+    display:flex;justify-content:center;
+  }
+  .photo-card{
+    width:380px;
+    background:var(--navy-soft);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .photo-frame{
+    width:100%;
+    aspect-ratio:1/1.05;
+    border-radius:10px;
+    background:
+      linear-gradient(160deg, rgba(63,184,175,0.18), rgba(232,163,61,0.12)),
+      repeating-linear-gradient(45deg, rgba(242,239,230,0.04) 0 2px, transparent 2px 14px);
+    border:1px dashed rgba(242,239,230,0.25);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--slate);
+    font-size:0.8rem;
+    gap:8px;
+    overflow:hidden;
+  }
+  .photo-frame img{
+    width:100%;height:105%;object-fit:cover;display:block;
+  }
+  .photo-frame .placeholder-icon{
+    font-size:2.4rem;
+  }
+  .photo-card .cap{
+    margin-top:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    color:var(--slate);
+    display:flex;justify-content:space-between;
+  }
+  .photo-card .cap .dot{color:var(--teal);}
+ 
+  .floating-tag{
+    position:absolute;
+    background:var(--navy);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px 12px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    display:flex;align-items:center;gap:8px;
+    box-shadow:0 10px 25px -8px rgba(0,0,0,0.5);
+  }
+  .floating-tag .sq{width:8px;height:8px;border-radius:2px;}
+  .tag-1{top:-14px;left:-44px;animation:float 5s ease-in-out infinite;}
+  .tag-2{bottom:26px;right:-50px;animation:float 6s ease-in-out infinite reverse;}
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+ 
+  .scroll-cue{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--slate);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-cue .line{width:1px;height:28px;background:linear-gradient(var(--teal),transparent);animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{
+    0%{opacity:0;transform:translateY(-6px);}
+    50%{opacity:1;}
+    100%{opacity:0;transform:translateY(10px);}
+  }
+ 
+  /* SECTION HEADERS */
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;margin-bottom:48px;
+  }
+  .sec-head .tag{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--teal);
+    font-size:0.82rem;
+    border:1px solid rgba(63,184,175,0.35);
+    padding:4px 10px;border-radius:5px;
+    white-space:nowrap;
+  }
+  .sec-head h2{
+    font-size:clamp(1.6rem,3vw,2.2rem);
+    font-weight:600;
+  }
+  section.pad{padding:120px 0;}
+  .rule{height:1px;background:var(--line);}
+ 
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;
+  }
+  .about-grid p{color:var(--slate);font-size:1.02rem;margin-bottom:18px;}
+  .about-grid strong{color:var(--cream);}
+  .edu-card{
+    background:var(--navy-soft);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+  }
+  .edu-card .school{font-weight:600;font-size:1.05rem;}
+  .edu-card .meta{
+    margin-top:8px;color:var(--slate);font-size:0.88rem;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .edu-card .cgpa{
+    margin-top:18px;display:flex;justify-content:space-between;
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  .edu-card .cgpa .val{color:var(--amber);font-family:'JetBrains Mono',monospace;font-weight:600;}
+ 
+  .lang-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .lang-chip{
+    font-size:0.78rem;font-family:'JetBrains Mono',monospace;
+    border:1px solid var(--line);border-radius:20px;padding:6px 14px;color:var(--slate);
+  }
+ 
+  /* SKILLS */
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+  }
+  .skill-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+    background:var(--navy-soft);
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .skill-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+  .skill-card .icon{font-size:1.3rem;margin-bottom:12px;display:block;}
+  .skill-card h3{font-size:1rem;margin-bottom:10px;}
+  .skill-card .items{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-card .items span{
+    font-family:'JetBrains Mono',monospace;font-size:0.74rem;
+    color:var(--teal);background:rgba(63,184,175,0.08);
+    border:1px solid rgba(63,184,175,0.25);
+    padding:4px 9px;border-radius:5px;
+  }
+ 
+  /* PROJECTS */
+  .proj-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .proj{
+    background:var(--navy);
+    padding:36px;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:28px;
+    transition:background .3s ease;
+  }
+  .proj:hover{background:var(--navy-soft);}
+  .proj .pid{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--slate);
+    font-size:0.78rem;
+  }
+  .proj .pid .status{
+    display:block;margin-top:10px;
+    color:var(--teal);
+    font-size:0.7rem;
+  }
+  .proj h3{font-size:1.2rem;margin-bottom:10px;}
+  .proj p{color:var(--slate);font-size:0.95rem;margin-bottom:14px;max-width:640px;}
+  .proj .stack{display:flex;gap:8px;flex-wrap:wrap;}
+  .proj .stack span{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;
+    color:var(--amber);border:1px solid rgba(232,163,61,0.3);
+    padding:3px 9px;border-radius:5px;
+  }
+ 
+  /* INTERNSHIPS — vertical timeline */
+  .timeline{
+    position:relative;
+    padding-left:38px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;left:9px;top:6px;bottom:6px;
+    width:1px;
+    background:linear-gradient(var(--teal), var(--line) 85%);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item .node{
+    position:absolute;left:-38px;top:4px;
+    width:19px;height:19px;border-radius:50%;
+    background:var(--navy);
+    border:2px solid var(--teal);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tl-item .node::after{
+    content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);
+  }
+  .tl-item.upcoming .node{border-color:var(--slate);}
+  .tl-item.upcoming .node::after{background:var(--slate);}
+  .tl-card{
+    background:var(--navy-soft);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:28px 30px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .tl-item:not(.upcoming) .tl-card:hover{border-color:var(--teal);transform:translateX(4px);}
+  .tl-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:16px;margin-bottom:6px;flex-wrap:wrap;
+  }
+  .tl-top h3{font-size:1.1rem;}
+  .tl-date{
+    font-family:'JetBrains Mono',monospace;font-size:0.74rem;
+    color:var(--teal);white-space:nowrap;
+    border:1px solid rgba(63,184,175,0.3);padding:4px 10px;border-radius:5px;
+  }
+  .tl-item.upcoming .tl-date{color:var(--slate);border-color:var(--line);}
+  .tl-org{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    color:var(--slate);margin-bottom:14px;display:block;
+  }
+  .tl-card p{color:var(--slate);font-size:0.94rem;margin-bottom:14px;}
+  .tl-card .stack{display:flex;gap:8px;flex-wrap:wrap;}
+  .tl-card .stack span{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;
+    color:var(--amber);border:1px solid rgba(232,163,61,0.3);
+    padding:3px 9px;border-radius:5px;
+  }
+  .upcoming .tl-card{
+    border-style:dashed;
+    background:transparent;
+  }
+  .upcoming .slot-label{
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--slate);
+    display:flex;align-items:center;gap:10px;
+  }
+  .upcoming .slot-label::before{content:'○';color:var(--slate);}
+ 
+  /* CERTS */
+  .cert-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .cert-card{
+    border:1px solid var(--line);
+    border-radius:10px;padding:20px;
+    background:var(--navy-soft);
+    display:flex;flex-direction:column;gap:14px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .cert-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+  .cert-top{display:flex;align-items:center;gap:14px;}
+  .cert-card .check{
+    width:30px;height:30px;border-radius:50%;
+    background:rgba(63,184,175,0.12);
+    color:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.95rem;flex-shrink:0;
+  }
+  .cert-card .ctext{font-size:0.88rem;color:var(--cream);}
+  .cert-dl{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:auto;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.76rem;
+    color:var(--teal);
+    border:1px solid rgba(63,184,175,0.3);
+    border-radius:6px;
+    padding:9px 0;
+    transition:background .2s ease, color .2s ease;
+  }
+  .cert-dl:hover{background:var(--teal);color:var(--navy);}
+  .cert-dl svg{width:13px;height:13px;}
+ 
+  /* CONTACT */
+  .contact-box{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:60px 48px;
+    text-align:center;
+    background:radial-gradient(circle at 50% 0%, rgba(63,184,175,0.08), transparent 60%);
+  }
+  .contact-box h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px;}
+  .contact-box p{color:var(--slate);margin-bottom:32px;}
+  .contact-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+ 
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0;
+    text-align:center;
+    color:var(--slate);
+    font-size:0.82rem;
+    font-family:'JetBrains Mono',monospace;
+  }
+ 
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+ 
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+ 
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;margin-bottom:20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:1fr 1fr;}
+    .proj{grid-template-columns:1fr;}
+    .timeline{padding-left:30px;}
+    .tl-item .node{left:-30px;}
+    .navlinks{display:none;}
+  }
+  @media (max-width:480px){
+    .cert-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    .contact-box{padding:40px 22px;}
+    .photo-card{width:100%;max-width:320px;}
+    .tag-1{left:-10px;}
+    .tag-2{right:-10px;}
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <div class="wrap">
+    <div class="logo">VS<span>.</span>data</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#internships">internships</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certifications</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">currently open to internships</div>
+      <h1>Vinay Ramgopal Shukla — <br> turning raw data into <span class="accent">decisions.</span></h1>
+      <p class="lead">B.Tech Computer Science student specializing in data analysis, machine learning and BI dashboards. I clean messy datasets, find the story inside them, and ship it as something a business can act on.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View projects ↓</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="metrics-strip mono">
+        <div class="metric">
+          <div class="num">5<span class="unit">+</span></div>
+          <div class="label">Projects Shipped</div>
+        </div>
+        <div class="metric">
+          <div class="num">7.5<span class="unit">/10</span></div>
+          <div class="label">Current CGPA</div>
+        </div>
+        <div class="metric">
+          <div class="num">6<span class="unit">+</span></div>
+          <div class="label">Certifications</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="hero-visual">
+      <div class="floating-tag tag-1"><span class="sq" style="background:var(--teal)"></span> EDA: complete</div>
+      <div class="floating-tag tag-2"><span class="sq" style="background:var(--amber)"></span> dashboard.pbix</div>
+      <div class="photo-card">
+        <div class="photo-frame">
+          <!-- Replace src below with your own photo, e.g. "profile.jpg" -->
+          <img src="Professional Pic.jpg" alt="Vinay Ramgopal Shukla" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          </div>
+        </div>
+        <div class="cap">
+          <span><span class="dot">●</span> vadodara, in</span>
+          <span>b.tech cse</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><span class="line"></span></div>
+</section>
+ 
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a <strong>Computer Science Engineering</strong> student at Parul University, Vadodara, with a hands-on track record in data analytics and machine learning. I completed a one-month <strong>Data Science internship</strong> working on real sales and business datasets — cleaning, transforming, and analyzing data with Python and SQL before turning it into Power BI dashboards leadership could actually use.</p>
+        <p>I like the part of data work most people skip: making sure the dashboard tells a true story before it tells a pretty one. Outside of internships, I build end-to-end projects — from raw CSV to a deployed model or a published dashboard — to keep that full pipeline sharp.</p>
+        <div class="lang-row">
+          <span class="lang-chip">English</span>
+          <span class="lang-chip">Hindi</span>
+          <span class="lang-chip">Gujarati</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="edu-card">
+          <div class="school">B.Tech — Computer Science Engineering</div>
+          <div class="meta">Parul University, Vadodara &nbsp;·&nbsp; 2023 – Present</div>
+          <div class="cgpa">
+            <span>Current CGPA</span>
+            <span class="val">7.5 / 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="wrap"><div class="rule"></div></div>
+ 
+<!-- SKILLS -->
+<section class="pad" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">02</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="icon">⌁</span>
+        <h3>Programming & Analysis</h3>
+        <div class="items">
+          <span>Python</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>Seaborn</span><span>SQL</span><span>C</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="icon">⌗</span>
+        <h3>Machine Learning</h3>
+        <div class="items">
+          <span>Regression</span><span>Classification</span><span>Supervised Learning</span><span>Unsupervised Learning</span><span>Model Evaluation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="icon">▤</span>
+        <h3>BI & Tools</h3>
+        <div class="items">
+          <span>Power BI</span><span>Excel</span><span>Tableau</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="icon">⌬</span>
+        <h3>Databases & Web</h3>
+        <div class="items">
+          <span>MySQL</span><span>HTML</span><span>CSS</span><span>AI Tools</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="wrap"><div class="rule"></div></div>
+ 
+<!-- INTERNSHIPS -->
+<section class="pad" id="internships">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">03</span>
+      <h2>Internships</h2>
+    </div>
+    <div class="timeline">
+ 
+      <div class="tl-item reveal">
+        <div class="node"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <h3>Data Science Intern</h3>
+            <span class="tl-date">Dec 2025</span>
+          </div>
+          <span class="tl-org">One-month internship · Remote</span>
+          <p>Worked on structured, real-world sales and business datasets. Handled data cleaning, preprocessing, and transformation with Python and SQL, ran exploratory data analysis to surface trends, and built Power BI dashboards to track KPIs for business reporting.</p>
+          <div class="stack"><span>Python</span><span>SQL</span><span>Power BI</span><span>EDA</span></div>
+        </div>
+      </div>
+ 
+      <!-- <div class="tl-item upcoming reveal">
+        <div class="node"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <span class="slot-label">Next internship — slot open</span>
+            <span class="tl-date">TBD</span>
+          </div>
+          <p style="margin-top:14px;">This space is reserved for the next internship. As I take on more roles in data analytics, ML, or BI, they'll be added here in order — so check back.</p>
+        </div>
+      </div> -->
+ 
+    </div>
+  </div>
+</section>
+ 
+<div class="wrap"><div class="rule"></div></div>
+ 
+<!-- PROJECTS -->
+<section class="pad" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">04</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="proj-list">
+ 
+      <div class="proj reveal">
+        <div class="pid">dataset_01<span class="status">● shipped</span></div>
+        <div>
+          <h3>Sales Analysis — End-to-End Project</h3>
+          <p>A complete, fully documented sales analysis project covering the entire pipeline: data collection, cleaning, exploratory analysis, and final reporting. Built with documentation at every stage so the process is reproducible, not just the result.</p>
+          <div class="stack"><span>Python</span><span>pandas</span><span>SQL</span><span>Documentation</span></div>
+        </div>
+      </div>
+ 
+      <div class="proj reveal">
+        <div class="pid">dataset_02<span class="status">● shipped</span></div>
+        <div>
+          <h3>Adidas Sales Analysis — Power BI Dashboard</h3>
+          <p>An interactive Power BI dashboard analyzing revenue trends, regional performance, and product-wise sales for Adidas. Built with KPIs, slicers, and dynamic visuals to support strategic business reporting.</p>
+          <div class="stack"><span>Power BI</span><span>DAX</span><span>KPIs</span><span>Slicers</span></div>
+        </div>
+      </div>
+ 
+      <div class="proj reveal">
+        <div class="pid">dataset_03<span class="status">● shipped</span></div>
+        <div>
+          <h3>House Price Prediction — Machine Learning</h3>
+          <p>A regression-based model to predict property prices from housing datasets. Involved data cleaning, feature engineering, and EDA, with model performance visualized using pandas, Matplotlib, and Seaborn.</p>
+          <div class="stack"><span>Python</span><span>Regression</span><span>Scikit-learn</span><span>Seaborn</span></div>
+        </div>
+      </div>
+ 
+      <div class="proj reveal">
+        <div class="pid">dataset_04<span class="status">● shipped</span></div>
+        <div>
+          <h3>Data Analytics & Visualization Projects</h3>
+          <p>A set of analyses across multiple datasets covering sales, customer behavior, and product performance. Data was cleaned and analyzed with Python (NumPy, pandas), then visualized in Power BI to surface actionable insights.</p>
+          <div class="stack"><span>Python</span><span>NumPy</span><span>Power BI</span><span>EDA</span></div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<div class="wrap"><div class="rule"></div></div>
+ 
+<!-- CERTIFICATIONS -->
+<section class="pad" id="certs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">05</span>
+      <h2>Certifications</h2>
+    </div>
+    <p class="reveal" style="color:var(--slate);margin-bottom:36px;max-width:600px;">Each certificate below is downloadable. Click "Download" to save a copy as PDF.</p>
+    <div class="cert-grid">
+ 
+      <div class="cert-card reveal">
+        <div class="cert-top"><span class="check">✓</span><span class="ctext">Data Science Internship Certification</span></div>
+        <a class="cert-dl" href="certificates/data-science-internship.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download
+        </a>
+      </div>
+ 
+      <div class="cert-card reveal">
+        <div class="cert-top"><span class="check">✓</span><span class="ctext">Data Analytics Job Simulation (Deloitte)</span></div>
+        <a class="cert-dl" href="Certificate deloitte.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download
+        </a>
+      </div>
+ 
+      <div class="cert-card reveal">
+        <div class="cert-top"><span class="check">✓</span><span class="ctext">Data Analyst Certification</span></div>
+        <a class="cert-dl" href="certificates/data-analyst-certification.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download
+        </a>
+      </div>
+ 
+      <div class="cert-card reveal">
+        <div class="cert-top"><span class="check">✓</span><span class="ctext">SQL Certification</span></div>
+        <a class="cert-dl" href="SQL Certification.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download
+        </a>
+      </div>
+ 
+      <div class="cert-card reveal">
+        <div class="cert-top"><span class="check">✓</span><span class="ctext">Python Programming for Data Science</span></div>
+        <a class="cert-dl" href="CodeWithHarry_Python.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download
+        </a>
+      </div>
+ 
+      <div class="cert-card reveal">
+        <div class="cert-top"><span class="check">✓</span><span class="ctext">Power BI Certification</span></div>
+        <a class="cert-dl" href="Power BI Certificate.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download
+        </a>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section class="pad" id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Let's work with data, together.</h2>
+      <p>Open to Data Analyst / Data Science internships and entry-level roles.</p>
+      <div class="contact-links">
+        <a href="mailto:shuklavinu8989@gmail.com" class="btn btn-primary">shuklavinu8989@gmail.com</a>
+        <a href="tel:+917283929474" class="btn btn-ghost">+91 72839 29474</a>
+        <a href="https://linkedin.com" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<footer class="mono">
+  © 2026 Vinay Ramgopal Shukla — Built with HTML, CSS & JS
+</footer>
+ 
+<script>
+  // Scroll-reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+ 
+  // Smooth nav active state isn't critical; keep JS minimal & purposeful.
+</script>
+ 
+</body>
+</html>
